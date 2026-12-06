@@ -1,0 +1,4 @@
+@extends('layouts.app')
+@section('title','Edit Stage') @section('page-title','Edit Pipeline Stage')
+@section('breadcrumb')<li class="breadcrumb-item"><a href="{{ route('pipeline-stages.index') }}">Pipeline Stages</a></li><li class="breadcrumb-item active">Edit</li>@endsection
+@section('content')<div class="card"><div class="card-body"><form method="POST" action="{{ route('pipeline-stages.update',$stage) }}">@csrf @method('PUT') @include('pipeline_stages._form')<div class="mt-4 d-flex gap-2"><button class="btn btn-primary">Update</button><a href="{{ route('pipeline-stages.index') }}" class="btn btn-outline-secondary">Cancel</a></div></form></div></div>@endsection

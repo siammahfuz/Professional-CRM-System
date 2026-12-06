@@ -1,0 +1,3 @@
+@extends('layouts.app') @section('title','New Team') @section('page-title','New Team')
+@section('breadcrumb')<li class="breadcrumb-item"><a href="{{ route('teams.index') }}">Teams</a></li><li class="breadcrumb-item active">Create</li>@endsection
+@section('content')<div class="card"><div class="card-body"><form method="POST" action="{{ route('teams.store') }}">@csrf @include('teams._form')<div class="mt-4 d-flex gap-2"><button class="btn btn-primary">Save</button><a href="{{ route('teams.index') }}" class="btn btn-outline-secondary">Cancel</a></div></form></div></div>@endsection

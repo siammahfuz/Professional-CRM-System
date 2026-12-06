@@ -1,0 +1,5 @@
+@extends('layouts.app')
+@section('title','Edit Invoice')
+@section('page-title','Edit Invoice')
+@section('breadcrumb')<li class="breadcrumb-item"><a href="{{ route('invoices.index') }}">Invoices</a></li><li class="breadcrumb-item"><a href="{{ route('invoices.show',$invoice) }}">{{ $invoice->invoice_number }}</a></li><li class="breadcrumb-item active">Edit</li>@endsection
+@section('content')<div class="card"><div class="card-header">Edit Invoice</div><div class="card-body"><form method="POST" action="{{ route('invoices.update',$invoice) }}">@csrf @method('PUT') @include('invoices._form')<div class="mt-4 d-flex gap-2"><button class="btn btn-primary">Update Invoice</button><a href="{{ route('invoices.show',$invoice) }}" class="btn btn-outline-secondary">Cancel</a></div></form></div></div>@endsection

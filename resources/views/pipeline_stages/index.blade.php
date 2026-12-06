@@ -1,0 +1,12 @@
+@extends('layouts.app')
+@section('title','Pipeline Stages')
+@section('page-title','Pipeline Stages')
+@section('breadcrumb')<li class="breadcrumb-item"><a href="{{ route('deals.pipeline') }}">Pipeline</a></li><li class="breadcrumb-item active">Stages</li>@endsection
+@section('content')
+<div class="page-header"><div><h5 class="fw-bold mb-1">Pipeline Stages</h5><p class="subtitle">Configure the stages used in your sales pipeline.</p></div><a href="{{ route('pipeline-stages.create') }}" class="btn btn-primary"><i class="bi bi-plus-lg me-2"></i>New Stage</a></div>
+<div class="card"><div class="card-body p-0"><div class="table-responsive"><table class="table table-hover align-middle"><thead><tr><th>Position</th><th>Name</th><th>Probability</th><th>Color</th><th>Flags</th><th>Status</th><th class="text-end">Actions</th></tr></thead><tbody>
+@forelse($stages as $s)<tr><td>{{ $s->position }}</td><td class="fw-semibold">{{ $s->name }}</td><td>{{ $s->probability }}%</td><td><span class="badge" style="background:{{ $s->color ?? '#6c757d' }}">{{ $s->color ?? '—' }}</span></td><td>@if($s->is_won)<span class="badge bg-success-subtle text-success border me-1">Won</span>@endif @if($s->is_lost)<span class="badge bg-danger-subtle text-danger border">Lost</span>@endif @if(!$s->is_won && !$s->is_lost)<span class="text-muted">—</span>@endif</td><td><span class="badge {{ $s->is_active?'bg-success-subtle text-success border':'bg-secondary-subtle text-secondary border' }}">{{ $s->is_active?'Active':'Inactive' }}</span></td>
+<td class="text-end"><div class="d-inline-flex gap-1"><a href="{{ route('pipeline-stages.edit',$s) }}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-pencil"></i></a><form action="{{ route('pipeline-stages.destroy',$s) }}" method="POST" id="dps-{{ $s->id }}">@csrf @method('DELETE')<button type="button" class="btn btn-sm btn-outline-danger" onclick="confirmDelete('dps-{{ $s->id }}','{{ addslashes($s->name) }}')"><i class="bi bi-trash"></i></button></form></div></td></tr>
+@empty<tr><td colspan="7"><div class="empty-state"><i class="bi bi-kanban"></i><div class="fw-semibold">No stages found</div></div></td></tr>@endforelse
+</tbody></table></div></div></div>
+@endsection

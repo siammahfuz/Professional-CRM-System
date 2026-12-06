@@ -1,0 +1,12 @@
+<div class="row g-3">
+<div class="col-md-6"><label class="form-label">Name *</label><input name="name" class="form-control" value="{{ old('name',$user->name ?? '') }}" required></div>
+<div class="col-md-6"><label class="form-label">Email *</label><input type="email" name="email" class="form-control" value="{{ old('email',$user->email ?? '') }}" required></div>
+<div class="col-md-6"><label class="form-label">Password {{ isset($user) ? '(leave blank to keep)' : '*' }}</label><input type="password" name="password" class="form-control" {{ isset($user)?'':'required' }}></div>
+<div class="col-md-6"><label class="form-label">Confirm Password</label><input type="password" name="password_confirmation" class="form-control"></div>
+<div class="col-md-4"><label class="form-label">Role *</label><select name="role" class="form-select" required>@foreach($roles as $r)<option value="{{ $r->name }}" @selected(old('role', isset($user)?($user->roles->first()->name ?? ''):'')==$r->name)>{{ $r->name }}</option>@endforeach</select></div>
+<div class="col-md-4"><label class="form-label">Department</label><select name="department_id" class="form-select"><option value="">None</option>@foreach($departments as $d)<option value="{{ $d->id }}" @selected(old('department_id',$user->department_id ?? '')==$d->id)>{{ $d->name }}</option>@endforeach</select></div>
+<div class="col-md-4"><label class="form-label">Team</label><select name="team_id" class="form-select"><option value="">None</option>@foreach($teams as $t)<option value="{{ $t->id }}" @selected(old('team_id',$user->team_id ?? '')==$t->id)>{{ $t->name }}</option>@endforeach</select></div>
+<div class="col-md-4"><label class="form-label">Phone</label><input name="phone" class="form-control" value="{{ old('phone',$user->phone ?? '') }}"></div>
+<div class="col-md-4"><label class="form-label">Job Title</label><input name="job_title" class="form-control" value="{{ old('job_title',$user->job_title ?? '') }}"></div>
+<div class="col-md-4 d-flex align-items-end"><div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="is_active" value="1" id="is_active" {{ old('is_active',$user->is_active ?? true) ? 'checked' : '' }}><label class="form-check-label" for="is_active">Active</label></div></div>
+</div>
