@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # CRM System (Laravel 12)
 
 A complete CRM web application built with Laravel 12, MySQL (WAMP), Blade, Bootstrap 5, jQuery/AJAX, Chart.js, Spatie Roles & Permissions, and DomPDF.
@@ -114,3 +115,7 @@ $php = "C:\wamp64\bin\php\php8.2.26\php.exe"
 - Role/permission-based access control (Spatie)
 - Server-side validation and authorization checks
 - Audit logs for key actions
+=======
+# Professional-CRM-System
+A modern Professional CRM System built with Laravel, PHP, MySQL, Bootstrap 5, and JavaScript. Manage leads, customers, contacts, sales pipelines, tasks, quotations, invoices, support tickets, employees, and business analytics through a secure, responsive, and user-friendly dashboard.
+>>>>>>> 755aff1e54e3d1297d83aa677841cfdeebaf0d74
